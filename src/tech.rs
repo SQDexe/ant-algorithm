@@ -1,7 +1,5 @@
 /*! **Technical module** - grouping of other important structures. */
 
-#![allow(dead_code)]
-
 use {
     clap::ValueEnum,
     derive_more::Display,
@@ -93,6 +91,7 @@ pub struct Route {
 
 impl Route {
     /** Constructor. */
+    #[expect(dead_code, reason = "Function wasn't used")]
     pub const fn new() -> Self {
         Self {
             inner: String::new()
@@ -118,6 +117,7 @@ impl Route {
         }
 
     /** Get the first ID in the route. */
+    #[expect(dead_code, reason = "Method wasn't used")]
     pub fn first(&self) -> Option<Id> {
         self.inner.chars()
             .next()

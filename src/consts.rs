@@ -1,7 +1,5 @@
 /*! **Technical module** - important constants. */
 
-#![allow(dead_code)]
-
 /** Default simulation settings. */
 pub mod default {
     use crate::{
@@ -52,6 +50,7 @@ pub mod bias {
     /** Unknown value */
     pub const UNKOWN: f64 = f64::NAN;
     /** Maximal bias, changed from `1e6_f64` */
+    #[expect(dead_code, reason = "Constant wasn't used")]
     pub const GREAT: f64 = f64::MAX;
     /** Minimal bias, changed from `1e-6_f64` */
     pub const MINUTE: f64 = f64::MIN_POSITIVE;
