@@ -39,6 +39,15 @@ pub enum LogLevel {
     Critical
     }
 
+impl LogLevel {
+    /** **Technical part** - function for logging messages to stderr with specified level tag. */
+    pub fn log(self, msg: Arguments<'_>) {
+        let error_tag = StyledObject::from(self);
+    
+        eprintln!("[{error_tag}]: {msg}");
+        }
+    }
+
 /** **Technical part** - trait implementation for converting log level into styled object. */
 impl From<LogLevel> for StyledObject<&'static str> {
     fn from(value: LogLevel) -> Self {
@@ -55,18 +64,12 @@ impl From<LogLevel> for StyledObject<&'static str> {
         }
     }
 
-/** **Technical part** - function for logging messages to stderr with specified level tag. */
-pub fn log(level: LogLevel, msg: Arguments<'_>) {
-    let error_tag = StyledObject::from(level);
-
-    eprintln!("[{error_tag}]: {msg}");
-    }
 
 /** **Technical part** - shorthand macro for logging with `Info` level. */
 #[macro_export]
 macro_rules! info {
     ($($arg:tt)*) => {
-        $crate::log::log($crate::log::LogLevel::Info, ::core::format_args!($($arg)*))
+        $crate::log::LogLevel::log($crate::log::LogLevel::Info, ::core::format_args!( $( $arg )* ));
         };
     }
 
@@ -74,7 +77,7 @@ macro_rules! info {
 #[macro_export]
 macro_rules! warning {
     ($($arg:tt)*) => {
-        $crate::log::log($crate::log::LogLevel::Warning, ::core::format_args!($($arg)*))
+        $crate::log::LogLevel::log($crate::log::LogLevel::Warning, ::core::format_args!( $( $arg )* ));
         };
     }
 
@@ -82,7 +85,7 @@ macro_rules! warning {
 #[macro_export]
 macro_rules! error {
     ($($arg:tt)*) => {
-        $crate::log::log($crate::log::LogLevel::Error, ::core::format_args!($($arg)*))
+        $crate::log::LogLevel::log($crate::log::LogLevel::Error, ::core::format_args!( $( $arg )* ));
         };
     }
 
@@ -90,6 +93,6 @@ macro_rules! error {
 #[macro_export]
 macro_rules! critical {
     ($($arg:tt)*) => {
-        $crate::log::log($crate::log::LogLevel::Critical, ::core::format_args!($($arg)*))
+        $crate::log::LogLevel::log($crate::log::LogLevel::Critical, ::core::format_args!( $( $arg )* ));
         };
     }
