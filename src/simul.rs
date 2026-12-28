@@ -13,7 +13,11 @@ use {
             hash_map::Values
             },
         fs::File,
-        path::Path
+        path::Path,
+        time::{
+            Instant,
+            Duration
+            }
         },
     crate::{
         info,
@@ -146,8 +150,11 @@ impl Simulator {
             .collect()
         }
 
-    /** Run the simulation. */
-    pub fn simulate(&mut self) -> Result<(), NoFoodSourceError> {
+    /** Run the simulation, returns elapsed time. */
+    pub fn simulate(&mut self) -> Result<Duration, NoFoodSourceError> {
+        /* Setup time accumulator */
+        let mut duration = Duration::ZERO;
+        
         /* Simulate number of times */
         for _ in 0 .. self.batch_size {
             /* Container for statistics */
@@ -158,6 +165,8 @@ impl Simulator {
 
             /* Begin the simulation */
             for phase in 0 .. self.config.cycles {
+                let now = Instant::now();
+                
                 /* Make simulation step */
                 self.ant_hill.action(&mut self.world)?;
 
@@ -170,6 +179,9 @@ impl Simulator {
                         self.world.set_food_source(id, amount);
                         }
                     }
+
+                /* Add elapsed time */
+                duration += now.elapsed();
 
                 /* Gather statistics */
                 ants_per_phase.push(self.ant_hill.satiated_ants_count());
@@ -189,7 +201,7 @@ impl Simulator {
             self.world.reset();
             }
 
-        Ok(())
+        Ok(duration)
         }
 
     /** Show the simulation's statistics based on their number. */

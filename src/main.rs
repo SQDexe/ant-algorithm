@@ -18,10 +18,7 @@ use {
     clap::Parser,
     fastrand::seed,
     std::{
-        time::{
-            Instant,
-            Duration
-            },
+        time::Duration,
         process::ExitCode
         },
     sqds_tools::ResolveExitCode,
@@ -58,21 +55,15 @@ fn run() -> Result<(), RuntimeError> {
     /* Create a new simulation manager */
     let mut simulation = Simulator::new(config, disjoint)?;
 
-    /* Get current time */
-    let start = Instant::now();
-
     /* Simulate */
-    simulation.simulate()?;
-
-    /* Get full time */
-    let stop = start.elapsed();
+    let elapsed_time = simulation.simulate()?;
 
     /* Show informations */
     simulation.show();
 
     /* Show time information */
     if counts_time {
-        show_time(stop);
+        show_time(elapsed_time);
         }
 
     /* Save statistics to a file */
