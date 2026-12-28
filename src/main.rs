@@ -44,8 +44,11 @@ fn run() -> Result<(), RuntimeError> {
     let args = Args::parse();
 
     /* Break args into config structs */
-    let (actions, config, disjoint) = args.into();
-    let ActionsConfig { counts_time, output_path } = actions;
+    let (
+        ActionsConfig { counts_time, output_path },
+        config,
+        disjoint
+        ) = args.into();
 
     /* If set, seed the random generator */
     if let Some(&value) = config.seed.as_ref() {
