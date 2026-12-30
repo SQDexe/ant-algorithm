@@ -104,7 +104,8 @@ jobs:
         run: |
           mkdir -p dist
           BIN_NAME="${{ github.event.repository.name }}"
-          OUT_FILE="${BIN_NAME}-${{ matrix.target }}${{ matrix.ext }}"
+          BIN_VERSION="${GITHUB_REF_NAME#v}"
+          OUT_FILE="${BIN_NAME}_${BIN_VERSION}_${{ matrix.target }}${{ matrix.ext }}"
           cp "target/${{ matrix.target }}/final/${BIN_NAME}${{ matrix.ext }}" "dist/${OUT_FILE}"
           (cd dist && sha256sum "${OUT_FILE}" > "${OUT_FILE}.sha256")
 
@@ -114,7 +115,8 @@ jobs:
         run: |
           New-Item -ItemType Directory -Force -Path dist | Out-Null
           $BinName = "${{ github.event.repository.name }}"
-          $OutFile = "${BinName}-${{ matrix.target }}${{ matrix.ext }}"
+          $BinVersion = $env:GITHUB_REF_NAME -replace '^v', ''
+          $OutFile = "${BinName}_${$BinVersion}_${{ matrix.target }}${{ matrix.ext }}"
           Copy-Item "target\${{ matrix.target }}\final\${BinName}${{ matrix.ext }}" "dist\${OutFile}"
           $Hash = (Get-FileHash "dist\${OutFile}" -Algorithm SHA256).Hash.ToLower()
           Set-Content -NoNewline -Encoding ascii -Path "dist\${OutFile}.sha256" -Value "$Hash  $OutFile`n"
