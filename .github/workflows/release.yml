@@ -145,7 +145,7 @@ jobs:
         id: tag_meta
         shell: bash
         run: |
-          TAG="${{ inputs.tag || github.ref_name }}"
+          TAG="${GITHUB_REF_NAME}"
           if [[ "$TAG" =~ (^|[-._])(test|rc|preview)([0-9._-]|$) ]]; then
             echo "prerelease=true" >> "$GITHUB_OUTPUT"
           else
