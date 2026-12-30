@@ -1,6 +1,6 @@
 [package]
 name = "ant-algorithm"
-version = "1.6.11"
+version = "1.6.11-test1"
 edition = "2024"
 rust-version = "1.100"
 description = "Rust reimplementation of Generic Ant Algorithm"
