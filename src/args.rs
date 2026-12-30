@@ -6,6 +6,7 @@ use {
         Parser
         },
     std::path::PathBuf,
+    core::num::NonZeroU32,
     crate::{
         consts::{
             bias,
@@ -37,8 +38,8 @@ pub struct Args {
     decision: u64,
 
     /// Sets whether, and how much food is consumed.
-    #[arg(short, long, default_value_t = CONSUME_RATE)]
-    rate: u32,
+    #[arg(short, long)]
+    rate: Option<NonZeroU32>,
     /// Sets whether ants return to the anthill.
     #[arg(short = 'R', long, action, default_value_t = RETURN_BEHAVIOUR)]
     returns: bool,

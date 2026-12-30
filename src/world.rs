@@ -15,7 +15,8 @@ use {
         iter::{
             repeat_with,
             zip
-            }
+            },
+        num::NonZeroU32
         },
     crate::{
         consts::{
@@ -205,11 +206,11 @@ impl World {
         }
 
     /** Decrease food at given point. */
-    pub fn consume_food_source(&mut self, position_id: Id, amount: u32) {
+    pub fn consume_food_source(&mut self, position_id: Id, amount: NonZeroU32) {
         let point = self.find_point(position_id);
 
         /* Subtract amount from the point, if value goes to zero, remove from food source list */
-        point.food_amount = point.food_amount.saturating_sub(amount);
+        point.food_amount = point.food_amount.saturating_sub(amount.get());
         if point.is_empty() {
             self.food_source_ids.remove(&position_id);
             }

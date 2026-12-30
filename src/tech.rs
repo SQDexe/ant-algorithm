@@ -22,6 +22,7 @@ use {
             Display
             },
         iter::zip,
+        num::NonZeroU32
         },
     crate::{
         anthill::AntHill,
@@ -315,7 +316,7 @@ pub struct Config {
     /** Number of decision points. */
     pub decision: usize,
     /** Consumption rate. */
-    pub rate: u32,
+    pub rate: Option<NonZeroU32>,
     /** Whether ants return, after reaching food. */
     pub returns: bool,
     /** Point selection method. */
@@ -351,7 +352,7 @@ impl Config {
 |            seed: {}
 o> -------------------------- <o",
             self.cycles, self.ants, self.pheromone, self.decision,
-            self.rate, self.returns,
+            self.rate.show_or_none(), self.returns,
             self.select, self.preference, self.metric,
             self.dispersion.show_or_none(), self.factor,
             self.seed.show_or_none()

@@ -28,6 +28,7 @@ pub mod default {
     /** Default return behaviour. */
     pub const RETURN_BEHAVIOUR: bool = false;
     /** Default food consuming rate. */
+    #[expect(dead_code, reason = "Constant wasn't used")]
     pub const CONSUME_RATE: u32 = 0;
     /** Default point selection method. */
     pub const SELECT_METHOD: Selection = Selection::Roulette;

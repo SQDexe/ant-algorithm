@@ -3,7 +3,8 @@
 use {
     core::{
         fmt::Write,
-        iter::repeat_with
+        iter::repeat_with,
+        num::NonZeroU32
         },
     crate::{
         error::NoFoodSourceError,
@@ -30,7 +31,7 @@ pub struct AntHill {
     /** Amount of pheromones laid out by ants. */
     pheromone: f64,
     /** Amount of food ants cosume. */
-    consume_rate: u32,
+    consume_rate: Option<NonZeroU32>,
     /** Whether ants return to the colony after finishing their routes. */
     do_return: bool
     }
@@ -57,9 +58,6 @@ impl AntHill {
 
     /** Make all unsatiated ants take action. */
     pub fn action(&mut self, world: &mut World) -> Result<(), NoFoodSourceError> {
-        /* Precalculate condition */
-        let do_ants_cosume = self.consume_rate != 0;
-
         /* Iter over unsatiated ants */
         for ant in self.ants.iter_mut().filter(|ant| ! ant.satiated) {
             /* Get new position, and check if it's a food source */
@@ -76,8 +74,8 @@ impl AntHill {
                 world.cover_route(&ant.route, &[self.anthill_id], self.pheromone);
 
                 /* If ants consume, consume the food source */
-                if do_ants_cosume {
-                    world.consume_food_source(new_position, self.consume_rate);
+                if let Some(consume_rate) = self.consume_rate {
+                    world.consume_food_source(new_position, consume_rate);
                     }
 
                 /* If ants return, reset position, and increment the counter */
