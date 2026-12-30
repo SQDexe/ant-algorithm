@@ -32,7 +32,7 @@ pub mod default {
     /** Default point selection method. */
     pub const SELECT_METHOD: Selection = Selection::Roulette;
     /** Default point preference method. */
-    pub const PREFERENCE_METHOD: Preference = Preference::PD;
+    pub const PREFERENCE_METHOD: Preference = Preference::Pd;
     /** Default distance calculation metric. */
     pub const METRIC: Metric = Metric::Euclidean;
     /** Default logging behaviour. */

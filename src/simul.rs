@@ -106,7 +106,7 @@ impl Simulator {
         let (grid, anthill, num_of_points) = grid_values;
 
         /* Prepare variables */
-        let (point_ids, point_pos): (HashSet<_, FxBuildHasher>, HashSet<_, FxBuildHasher>) = grid.into_iter()
+        let (point_ids, point_pos): (HashSet<_, FxBuildHasher>, HashSet<_, FxBuildHasher>) = grid.iter()
             .map(|Point { id, x, y, .. }| (id, (x, y)))
             .unzip();
         let actions_ids = actions.flatten()

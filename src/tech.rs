@@ -186,13 +186,13 @@ pub enum Preference {
     /** Point prefrence calculation for food. */
     Food,
     /** Point prefrence calculation for pheromones, and distance. */
-    PD,
+    Pd,
     /** Point prefrence calculation for food, and distance. */
-    FD,
+    Fd,
     /** Point prefrence calculation for pheromones, and food. */
-    PF,
+    Pf,
     /** Point prefrence calculation for pheromones, food, and distance. */
-    PFD
+    Pfd
     }
 
 impl Preference {
@@ -202,10 +202,10 @@ impl Preference {
             Self::Distance => distance(point, x, y, metric),
             Self::Pheromone => pheromone(point),
             Self::Food => food(point),
-            Self::PD => phero_dist(point, x, y, metric),
-            Self::FD => food_dist(point, x, y, metric),
-            Self::PF => phero_food(point),
-            Self::PFD => phero_food_dist(point, x, y, metric),
+            Self::Pd => phero_dist(point, x, y, metric),
+            Self::Fd => food_dist(point, x, y, metric),
+            Self::Pf => phero_food(point),
+            Self::Pfd => phero_food_dist(point, x, y, metric),
             }
         }
     }

@@ -151,7 +151,7 @@ impl World {
         /* New position */
         let choice = loop {
             /* Get new position index */
-            let index = self.selection_method.calculate(self.number_of_decision_points, &auxils);
+            let index = self.selection_method.calculate(self.number_of_decision_points, auxils);
 
             /* Get the element at the position */
             let auxil = self.auxils.get(index)

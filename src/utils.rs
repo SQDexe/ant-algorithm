@@ -255,7 +255,7 @@ pub mod selection {
 
         /* Spin the wheel until it stops */
         let mut accumulator = 0.0;
-        for (index, auxil) in axuils.into_iter().enumerate() {
+        for (index, auxil) in axuils.iter().enumerate() {
             accumulator += auxil.ratio;
             if chance < accumulator {
                 return index;
