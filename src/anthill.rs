@@ -38,13 +38,15 @@ pub struct AntHill {
 impl AntHill {
     /** Constructor. */
     pub fn new(anthill_id: Id, config: &Config, num_of_points: usize) -> Self {
+        let num_of_ants = config.ants;
+        
         let ants = repeat_with(|| Ant::new(anthill_id, num_of_points))
-            .take(config.ants)
+            .take(num_of_ants)
             .collect();
 
         /* Create anthill */
         Self {
-            num_of_ants: config.ants,
+            num_of_ants,
             ants,
             anthill_id,
             pheromone: config.pheromone,
