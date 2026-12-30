@@ -1,7 +1,7 @@
 /*! **Technical module** - application's errors. */
 
 use {
-    serde_json::Error as SerdeError,
+    serde_json::Error as SerdeJsonError,
     thiserror::Error,
     std::io::Error as IoError
     };
@@ -104,5 +104,5 @@ pub enum SaveError {
     IO(#[from] IoError),
     /** Error caused by problems with parsing/writing JSON values. */
     #[error(transparent)]
-    Serde(#[from] SerdeError)
+    Serde(#[from] SerdeJsonError)
     }

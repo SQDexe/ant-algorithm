@@ -1,11 +1,11 @@
 /*! **Technical module** - application's logging functionality. */
 
 use {
-    core::fmt::Arguments,
     console::{
         Style,
         StyledObject
-        }
+        },
+    core::fmt::Arguments
     };
 
 

@@ -3,12 +3,9 @@
 use {
     arrayvec::ArrayVec,
     rustc_hash::FxBuildHasher,
-    sqds_tools::select,
-    std::{
-        collections::{
-            HashSet,
-            HashMap
-            },
+    std::collections::{
+        HashSet,
+        HashMap
         },
     core::{
         fmt::Write,
@@ -18,6 +15,7 @@ use {
             },
         num::NonZeroU32
         },
+    sqds_tools::select,
     crate::{
         consts::{
             bias,

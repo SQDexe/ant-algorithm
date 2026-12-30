@@ -7,14 +7,9 @@ use {
         Deserialize,
         Serialize
         },
-    sqds_tools::{
-        ShowOption,
-        ShowSlice
-        },
     std::path::PathBuf,
     core::{
         char::ParseCharError,
-        str::FromStr,
         fmt::{
             Write,
             Formatter,
@@ -22,7 +17,12 @@ use {
             Display
             },
         iter::zip,
-        num::NonZeroU32
+        num::NonZeroU32,
+        str::FromStr
+        },
+    sqds_tools::{
+        ShowOption,
+        ShowSlice
         },
     crate::{
         anthill::AntHill,
